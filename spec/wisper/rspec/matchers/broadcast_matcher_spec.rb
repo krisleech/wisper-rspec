@@ -1,5 +1,5 @@
 require 'wisper'
-require_relative '../../../../lib/wisper/rspec/matchers'
+require_relative '../../../../lib/wisper/rspec/matchers/broadcast_matcher'
 
 describe Wisper::RSpec::BroadcastMatcher::Matcher do
   let(:event_name) { 'it_happened' }
