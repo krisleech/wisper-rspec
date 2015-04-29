@@ -1,3 +1,4 @@
+require 'wisper/testing'
 require_relative 'matchers/broadcast_matcher'
 
 module Wisper
