@@ -3,31 +3,31 @@ require 'rspec/expectations'
 
 module Wisper
   module RSpec
-    class EventRecorder
-      attr_reader :broadcast_events
+    module BroadcastMatcher
+      class EventRecorder
+        attr_reader :broadcast_events
 
-      def initialize
-        @broadcast_events = []
-      end
+        def initialize
+          @broadcast_events = []
+        end
 
-      def respond_to?(method_name)
-        true
-      end
+        def respond_to?(method_name)
+          true
+        end
 
-      def method_missing(method_name, *args, &block)
-        @broadcast_events << [method_name.to_s, *args]
-      end
+        def method_missing(method_name, *args, &block)
+          @broadcast_events << [method_name.to_s, *args]
+        end
 
-      def broadcast?(event_name, *args)
-        if args.size > 0
-          @broadcast_events.include?([event_name.to_s, *args])
-        else
-          @broadcast_events.map(&:first).include?(event_name.to_s)
+        def include?(event_name, *args)
+          if args.size > 0
+            @broadcast_events.include?([event_name.to_s, *args])
+          else
+            @broadcast_events.map(&:first).include?(event_name.to_s)
+          end
         end
       end
-    end
 
-    module BroadcastMatcher
       class Matcher
         def initialize(event, *args)
           @event = event
@@ -43,7 +43,7 @@ module Wisper
 
           Wisper::Publisher.with_testing_event_recorder(@event_recorder, &block)
 
-          @event_recorder.broadcast?(@event, *@args)
+          @event_recorder.include?(@event, *@args)
         end
 
         def failure_message
