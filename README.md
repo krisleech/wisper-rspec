@@ -18,10 +18,10 @@ gem 'wisper-rspec', require: false
 In `spec_helper`
 
 ```ruby
-require 'wisper/rspec/matchers'
+require 'wisper/rspec/matchers/broadcast_matcher'
 
 RSpec::configure do |config|
-  config.include(Wisper::RSpec::BroadcastMatcher)
+  config.include Wisper::RSpec::BroadcastMatcher
 end
 ```
 
@@ -39,10 +39,6 @@ expect { publisher.execute }.to broadcast(:another_event, :arg_1, :arg_2)
 
 With event arguments, it matches only if the event is broadcast with those arguments. This assertion matches `broadcast(:another_event, :arg_1, :arg_2)` but not `broadcast(:another_event)`.
 
-
-
-
-
 ### Using message expections
 
 If you need to assert on the listener receiving broadcast arguments you can subscribe a double
@@ -59,7 +55,30 @@ publisher.subscribe(listener)
 publisher.execute
 ```
 
-### Stubbing publishers
+## Subscription Matcher
+
+In `spec_helper`
+
+```ruby
+require 'wisper/rspec/matchers/subscription_matcher'
+
+RSpec::configure do |config|
+  config.include Wisper::RSpec::SubscriptionMatcher
+end
+```
+
+In your specs:
+```ruby
+expect(listener).to be_subscribed_to(:an_event)
+```
+This will match when the listener has subscribed to events (e.g. `Wisper.subscribe(listener)`).
+
+```ruby
+expect(listener).to be_subscribed_to(:an_event).on(publisher)
+```
+This will match when the listener has subscribed the specific publisher object (e.g. `publisher.subscribe(listener)`).
+
+## Stubbing publishers
 
 You can stub publishers and their events in unit (isolated) tests that only care about reacting to events.
 
