@@ -1,4 +1,4 @@
-require_relative '../../../lib/wisper/rspec/matchers'
+require 'spec_helper'
 
 describe 'including mis-capitalized matcher' do
   let(:class_includes_matcher) {

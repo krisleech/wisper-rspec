@@ -1,5 +1,4 @@
-require 'wisper'
-require_relative '../../../../lib/wisper/rspec/matchers/broadcast_matcher'
+require 'spec_helper'
 
 describe Wisper::RSpec::BroadcastMatcher do
   subject {

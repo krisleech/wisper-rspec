@@ -1,4 +1,6 @@
-require_relative '../../../lib/wisper/rspec/matchers'
+require 'spec_helper'
+
+
 
 describe Wisper::RSpec::Matchers do
   context 'when included' do
@@ -8,8 +10,9 @@ describe Wisper::RSpec::Matchers do
       end
     }
 
-    it 'includes the BroadcastMatcher' do
+    it 'includes each matcher' do
       expect(class_includes_matchers.new).to be_kind_of(Wisper::RSpec::BroadcastMatcher)
+      expect(class_includes_matchers.new).to be_kind_of(Wisper::RSpec::SubscriptionMatcher)
     end
   end
 end
