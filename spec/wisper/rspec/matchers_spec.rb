@@ -1,32 +1,18 @@
-require_relative '../../../lib/wisper/rspec/matchers'
+require 'spec_helper'
 
-RSpec::configure do |config|
-  config.include(Wisper::RSpec::BroadcastMatcher)
-end
 
-describe 'broadcast matcher' do
-  let(:publisher_class) { Class.new { include Wisper::Publisher } }
-  let(:publisher)       { publisher_class.new }
 
-  it 'passes when publisher broadcasts inside block' do
-    expect { publisher.send(:broadcast, :foobar) }.to broadcast(:foobar)
-  end
+describe Wisper::RSpec::Matchers do
+  context 'when included' do
+    let(:class_includes_matchers) {
+      Class.new do
+        include Wisper::RSpec::Matchers
+      end
+    }
 
-  context "with arguments" do
-    it 'passes when publisher broadcasts inside block' do
-      expect { publisher.send(:broadcast, :fizzbuzz, 12345) }.to broadcast(:fizzbuzz, 12345)
+    it 'includes each matcher' do
+      expect(class_includes_matchers.new).to be_kind_of(Wisper::RSpec::BroadcastMatcher)
+      expect(class_includes_matchers.new).to be_kind_of(Wisper::RSpec::SubscriptionMatcher)
     end
-
-    it 'passes without arguments when publisher broadcasts inside block' do
-      expect { publisher.send(:broadcast, :fizzbuzz, 12345) }.to broadcast(:fizzbuzz)
-    end
-
-    it 'fails with incorrect arguments when publisher broadcasts inside block' do
-      expect { publisher.send(:broadcast, :fizzbuzz, 12345) }.not_to broadcast(:fizzbuzz, 98765)
-    end
-  end
-
-  it 'passes with not_to when publisher does not broadcast inside block' do
-    expect { publisher }.not_to broadcast(:foobar)
   end
 end

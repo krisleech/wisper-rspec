@@ -1,3 +1,4 @@
+require 'spec_helper'
 require 'wisper'
 require 'wisper/rspec/stub_wisper_publisher'
 
