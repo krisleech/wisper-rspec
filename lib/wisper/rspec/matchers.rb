@@ -7,6 +7,8 @@ module Wisper
       include ::RSpec::Mocks::ArgumentMatchers
       attr_reader :broadcast_events
 
+      alias_method :id, :object_id
+
       def initialize
         @broadcast_events = []
       end
